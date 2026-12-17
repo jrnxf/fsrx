@@ -1,4 +1,4 @@
-use ansi_term::Style;
+use nu_ansi_term::Style;
 
 use clap::{error::ErrorKind, ArgAction, CommandFactory, Parser, ValueEnum};
 use std::{
