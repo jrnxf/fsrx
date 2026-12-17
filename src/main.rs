@@ -1,10 +1,9 @@
 use ansi_term::Style;
 
-use atty::Stream;
 use clap::{error::ErrorKind, ArgAction, CommandFactory, Parser, ValueEnum};
 use std::{
     fs::File,
-    io::{self, BufRead, Write},
+    io::{self, BufRead, IsTerminal, Write},
     path::Path,
 };
 use unicode_segmentation::UnicodeSegmentation;
@@ -79,7 +78,7 @@ fn run() -> io::Result<()> {
             Ok(lines) => Box::new(lines),
             Err(_) => Cli::command().error(ErrorKind::Io, "File not found").exit(),
         }
-    } else if !atty::is(Stream::Stdin) {
+    } else if !io::stdin().is_terminal() {
         Box::new(io::stdin().lock().lines())
     } else {
         Cli::command()
