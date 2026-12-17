@@ -1,7 +1,7 @@
 use ansi_term::Style;
 
 use atty::Stream;
-use clap::{ErrorKind, IntoApp, Parser};
+use clap::{error::ErrorKind, ArgAction, CommandFactory, Parser, ValueEnum};
 use std::{
     fs::File,
     io::{self, BufRead, Write},
@@ -9,31 +9,56 @@ use std::{
 };
 use unicode_segmentation::UnicodeSegmentation;
 
+/// Keeps the help text of clap 3: name, version and author on top, and its upper-case headings.
+const HELP_TEMPLATE: &str = "\
+{name} {version}
+{author}
+{about}
+
+USAGE:
+{tab}{usage}
+
+ARGS:
+{positionals}
+
+OPTIONS:
+{options}";
+
 #[derive(Parser, Debug)]
-#[clap(
+#[command(
     author = "Colby Thomas <colby@jrnxf.co>",
     version,
-    about = "📚(f)low (s)tate (r)eading e(x)change\nflow state reading in the terminal"
+    about = "📚(f)low (s)tate (r)eading e(x)change\nflow state reading in the terminal",
+    help_template = HELP_TEMPLATE,
+    disable_help_flag = true,
+    disable_version_flag = true
 )]
 struct Cli {
     /// path to file (or supply input via stdin)
-    #[clap()]
     path: Option<String>,
 
     /// high contrast
-    #[clap(short, long)]
+    #[arg(short, long)]
     contrast: bool,
 
     /// fixation intensity
-    #[clap(short, long, arg_enum, default_value_t = Intensity::M)]
+    #[arg(short, long, value_enum, default_value_t = Intensity::M)]
     fixation: Intensity,
 
+    /// Print help information
+    #[arg(short, long, action = ArgAction::Help)]
+    help: Option<bool>,
+
     /// saccade intensity
-    #[clap(short, long, arg_enum, default_value_t = Intensity::H)]
+    #[arg(short, long, value_enum, default_value_t = Intensity::H)]
     saccade: Intensity,
+
+    /// Print version information
+    #[arg(short = 'V', long, action = ArgAction::Version)]
+    version: Option<bool>,
 }
 
-#[derive(clap::ArgEnum, Clone, Debug)]
+#[derive(ValueEnum, Clone, Debug)]
 enum Intensity {
     L, // low
     M, // medium
