@@ -27,17 +27,17 @@ For detailed usage run `fsrx -h`.
 flow state reading in the terminal
 
 USAGE:
-    fsrx [OPTIONS] [PATH]
+  fsrx [OPTIONS] [PATH]
 
 ARGS:
-    <PATH>    path to file (or supply input via stdin)
+  [PATH]  path to file (or supply input via stdin)
 
 OPTIONS:
-    -c, --contrast               high contrast
-    -f, --fixation <FIXATION>    fixation intensity [default: m] [possible values: l, m, h]
-    -h, --help                   Print help information
-    -s, --saccade <SACCADE>      saccade intensity [default: h] [possible values: l, m, h]
-    -V, --version                Print version information
+  -c, --contrast             high contrast
+  -f, --fixation <FIXATION>  fixation intensity [default: m] [possible values: l, m, h]
+  -h, --help                 Print help information
+  -s, --saccade <SACCADE>    saccade intensity [default: h] [possible values: l, m, h]
+  -V, --version              Print version information
 ```
 
 ### Examples

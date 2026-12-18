@@ -12,10 +12,9 @@ exclude = [".github/*", "/web", ".gitattributes"]
 keywords = ["reading", "utility", "terminal", "cli", "fast"]
 
 [dependencies]
-ansi_term = "0.12.1"
+nu-ansi-term = "0.50.3"
 unicode-segmentation = "1.13"
-clap = { version = "3.2.8", features = ["derive"] }
-atty = "0.2.14"
+clap = { version = "4.6.10", features = ["derive"] }
 
 [profile.release]
 strip = true
